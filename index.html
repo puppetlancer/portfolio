@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidScale — Video Engagement Platform | Portfolio</title>
+  <meta name="description" content="See how top B2B SaaS brands use VidScale to boost engagement by 240% and drive pipeline with interactive video." />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { indigo: '#6366f1', purple: '#8b5cf6', cyan: '#06b6d4', emerald: '#10b981' },
+            dark: { bg: '#0A0B0F', card: 'rgba(15,25,35,0.7)', border: 'rgba(255,255,255,0.08)' }
+          },
+          fontFamily: { inter: ['Inter', 'system-ui', 'sans-serif'] },
+          backdropBlur: { glass: '12px' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0A0B0F;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* ── Grid / Noise Texture ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Gradient Utilities ── */
+    .grad-text {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .grad-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .grad-btn:hover { transform: scale(1.03); box-shadow: 0 0 24px rgba(99,102,241,.5); }
+
+    /* ── Glassmorphism Card ── */
+    .glass {
+      background: rgba(15,25,35,0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+    }
+
+    /* ── Animated Gradient Orb ── */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #6366f1, #8b5cf6); top: -120px; left: -100px; }
+    .orb-2 { width: 350px; height: 350px; background: radial-gradient(circle, #06b6d4, #6366f1); top: 60px; right: -80px; animation-delay: 3s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ── Sticky Nav ── */
+    #navbar { transition: background .3s, backdrop-filter .3s, border-color .3s; }
+    #navbar.scrolled {
+      background: rgba(10,11,15,0.85) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Portfolio Cards ── */
+    .portfolio-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 2px #6366f1, 0 20px 40px rgba(99,102,241,.25); }
+    .portfolio-card .thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,11,15,.95) 35%, transparent 70%);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s;
+    }
+    .portfolio-card:hover .thumb-overlay { background: linear-gradient(to top, rgba(10,11,15,.98) 40%, rgba(99,102,241,.15) 100%); }
+    .play-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(99,102,241,.25); border: 2px solid rgba(99,102,241,.6);
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px); transition: transform .2s, background .2s;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) translateY(-16px);
+    }
+    .portfolio-card:hover .play-ring { background: rgba(99,102,241,.55); transform: translate(-50%,-50%) translateY(-16px) scale(1.1); }
+
+    /* ── Metric Badge ── */
+    .metric-badge {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.3);
+      color: #10b981; font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+    }
+
+    /* ── Feature Cards ── */
+    .feature-card { transition: transform .3s, box-shadow .3s; }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(99,102,241,.2); }
+
+    /* ── Testimonial ── */
+    .test-card { transition: transform .3s; }
+    .test-card:hover { transform: translateY(-4px); }
+
+    /* ── Pricing ── */
+    .pricing-card { transition: transform .3s, box-shadow .3s; }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-card.popular { border-color: rgba(99,102,241,.6) !important; box-shadow: 0 0 40px rgba(99,102,241,.25); }
+
+    /* ── Modal ── */
+    #videoModal {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,.85); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    #videoModal.open { display: flex; }
+    .modal-box {
+      background: #0d1117; border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem;
+      width: 90%; max-width: 860px; overflow: hidden; position: relative;
+    }
+    .modal-box .video-wrap { position: relative; padding-top: 56.25%; }
+    .modal-box .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* ── Ghost Button ── */
+    .ghost-btn {
+      background: transparent; border: 1px solid rgba(99,102,241,.4);
+      color: #a5b4fc; transition: border-color .2s, color .2s, transform .2s;
+    }
+    .ghost-btn:hover { border-color: #6366f1; color: #fff; transform: scale(1.03); }
+
+    /* ── Ticker / Stats Bar ── */
+    .stats-bar .stat-item { position: relative; }
+    .stats-bar .stat-item:not(:last-child)::after {
+      content: ''; position: absolute; right: 0; top: 20%; height: 60%;
+      width: 1px; background: rgba(255,255,255,.1);
+    }
+
+    /* ── Avatar Stack ── */
+    .avatar-stack img {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid #0A0B0F; margin-left: -10px;
+      object-fit: cover;
+    }
+    .avatar-stack img:first-child { margin-left: 0; }
+
+    /* ── ROI Form ── */
+    #roiForm { transition: transform .2s; }
+    #roiForm:focus-within { transform: scale(1.01); }
+
+    /* ── Mobile Menu ── */
+    #mobileMenu { display: none; }
+    #mobileMenu.open { display: block; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0B0F; }
+    ::-webkit-scrollbar-thumb { background: rgba(99,102,241,.5); border-radius: 3px; }
+  </style>
+</head>
+<body class="font-inter relative">
+
+  <!-- ════════════════════════════════════════ VIDEO MODAL ════════ -->
+  <div id="videoModal" role="dialog" aria-modal="true" aria-label="Video Player">
+    <div class="modal-box">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <span class="grad-text font-bold text-lg">VidScale</span>
+          <span id="modalTitle" class="text-slate-400 text-sm">Platform Walkthrough</span>
+        </div>
+        <button id="modalClose" class="text-slate-400 hover:text-white transition-colors text-xl" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <!-- Video -->
+      <div class="video-wrap">
+        <iframe id="modalIframe" src="" title="VidScale Demo Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ NAV ════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 text-xl font-bold" aria-label="VidScale home">
+      <i class="fa-solid fa-play-circle grad-text text-2xl"></i>
+      <span class="grad-text">VidScale</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="#features" class="hover:text-white transition-colors">Features</a>
+      <a href="#portfolio" class="text-indigo-400 font-semibold">Portfolio</a>
+      <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+    </div>
+
+    <!-- Desktop CTAs -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#" class="ghost-btn px-4 py-2 rounded-lg text-sm font-medium">Login</a>
+      <button class="grad-btn text-white px-5 py-2 rounded-lg text-sm font-semibold open-modal"
+        data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+        data-title="VidScale Platform Walkthrough"
+        aria-label="Request a demo">
+        <i class="fa-solid fa-calendar-check mr-1.5"></i>Request Demo
+      </button>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden text-slate-300 text-xl" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed top-[68px] left-0 right-0 z-40 glass px-6 py-6 flex flex-col gap-4 text-sm font-medium">
+    <a href="#features" class="text-slate-300 hover:text-white" onclick="closeMobile()">Features</a>
+    <a href="#portfolio" class="text-indigo-400 font-semibold" onclick="closeMobile()">Portfolio</a>
+    <a href="#pricing" class="text-slate-300 hover:text-white" onclick="closeMobile()">Pricing</a>
+    <a href="#contact" class="text-slate-300 hover:text-white" onclick="closeMobile()">Contact</a>
+    <hr class="border-white/10" />
+    <button class="grad-btn text-white px-5 py-2.5 rounded-lg font-semibold open-modal"
+      data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+      data-title="VidScale Platform Walkthrough">
+      <i class="fa-solid fa-calendar-check mr-1.5"></i>Request Demo
+    </button>
+  </div>
+
+  <!-- ════════════════════════════════════════ HERO ══════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 px-6 lg:px-12 overflow-hidden">
+    <!-- Orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8 text-sm text-slate-300 reveal">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Live Platform · 500+ Enterprise Clients
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6 reveal">
+        Turn Videos Into Revenue —
+        <span class="grad-text block mt-1">SaaS Portfolio That Converts</span>
+      </h1>
+
+      <!-- Subhead -->
+      <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed reveal">
+        See how top brands use VidScale's video suite to boost engagement by <strong class="text-indigo-400">240%</strong> and drive pipeline. Explore real results below.
+      </p>
+
+      <!-- CTA Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 reveal">
+        <button class="grad-btn open-modal w-full sm:w-auto text-white px-8 py-4 rounded-xl font-semibold text-base flex items-center justify-center gap-3"
+          data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+          data-title="VidScale Platform Walkthrough"
+          aria-label="Watch Platform Demo">
+          <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-play text-sm"></i>
+          </span>
+          Watch Platform Demo
+        </button>
+        <a href="#pricing" class="ghost-btn w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-base flex items-center justify-center gap-2">
+          Start Free Trial <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+      </div>
+
+      <!-- Trust Badge -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+        <div class="flex items-center gap-1 avatar-stack" aria-label="Customer avatars">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face" alt="Customer 1" />
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face" alt="Customer 2" />
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=64&h=64&fit=crop&crop=face" alt="Customer 3" />
+        </div>
+        <div class="text-left">
+          <div class="flex items-center gap-1 text-yellow-400 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-400 text-sm mt-0.5">Trusted by <strong class="text-white">500+ B2B SaaS teams</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ STATS BAR ══════════ -->
+  <section class="relative z-10 px-6 lg:px-12 py-12 reveal">
+    <div class="max-w-5xl mx-auto glass">
+      <div class="stats-bar grid grid-cols-2 lg:grid-cols-4">
+        <div class="stat-item flex flex-col items-center py-8 px-4 text-center">
+          <i class="fa-solid fa-chart-line text-indigo-400 text-2xl mb-3"></i>
+          <p class="text-3xl font-black grad-text">240%</p>
+          <p class="text-slate-400 text-sm mt-1">Avg. Lift in Conversions</p>
+        </div>
+        <div class="stat-item flex flex-col items-center py-8 px-4 text-center">
+          <i class="fa-solid fa-shield-halved text-cyan-400 text-2xl mb-3"></i>
+          <p class="text-3xl font-black text-cyan-400">99.9%</p>
+          <p class="text-slate-400 text-sm mt-1">Uptime SLA</p>
+        </div>
+        <div class="stat-item flex flex-col items-center py-8 px-4 text-center">
+          <i class="fa-solid fa-video text-purple-400 text-2xl mb-3"></i>
+          <p class="text-3xl font-black text-purple-400">45M+</p>
+          <p class="text-slate-400 text-sm mt-1">Videos Processed</p>
+        </div>
+        <div class="stat-item flex flex-col items-center py-8 px-4 text-center">
+          <i class="fa-solid fa-star text-yellow-400 text-2xl mb-3"></i>
+          <p class="text-3xl font-black text-yellow-400">4.9/5</p>
+          <p class="text-slate-400 text-sm mt-1">G2 Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ PORTFOLIO ══════════ -->
+  <section id="portfolio" class="relative z-10 px-6 lg:px-12 py-24">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="metric-badge mb-4 inline-block">Client Case Studies</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">Client Success: Video Campaigns That <span class="grad-text">Worked</span></h2>
+        <p class="text-slate-400 max-w-xl mx-auto">From product demos to customer testimonials — driving hard ROI with video.</p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="portfolio-card glass reveal" onclick="openModal('https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1','Acme Corp — Interactive Demo Campaign')">
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=400&fit=crop" alt="Acme Corp dashboard video thumbnail" class="w-full h-full object-cover" loading="lazy" />
+            <div class="thumb-overlay">
+              <div class="play-ring"><i class="fa-solid fa-play text-white text-xl ml-1"></i></div>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-indigo-400 uppercase tracking-widest">Enterprise SaaS</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-1">Acme Corp Interactive Demos</h3>
+            <p class="text-slate-400 text-sm mb-4">Replaced static product pages with clickable video demos, crushing the competition.</p>
+            <div class="flex items-center justify-between">
+              <span class="metric-badge">+52% SQLs</span>
+              <button class="open-modal text-indigo-400 text-sm font-semibold hover:text-indigo-300 transition-colors flex items-center gap-1"
+                data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+                data-title="Acme Corp — Interactive Demo Campaign">
+                Watch Case Study <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="portfolio-card glass reveal" style="transition-delay:.1s" onclick="openModal('https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1','FinServe — In-Video Help Hub')">
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=400&fit=crop" alt="FinServe analytics dashboard thumbnail" class="w-full h-full object-cover" loading="lazy" />
+            <div class="thumb-overlay">
+              <div class="play-ring"><i class="fa-solid fa-play text-white text-xl ml-1"></i></div>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-cyan-400 uppercase tracking-widest">Financial Services</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-1">FinServe In-Video Help Hubs</h3>
+            <p class="text-slate-400 text-sm mb-4">Embedded contextual help videos inside the product, slashing support load dramatically.</p>
+            <div class="flex items-center justify-between">
+              <span class="metric-badge">−37% Support Tickets</span>
+              <button class="open-modal text-indigo-400 text-sm font-semibold hover:text-indigo-300 transition-colors flex items-center gap-1"
+                data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+                data-title="FinServe — In-Video Help Hub">
+                Watch Case Study <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="portfolio-card glass reveal" style="transition-delay:.2s" onclick="openModal('https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1','ScaleFlow — Personalized Video CTAs')">
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=400&fit=crop" alt="ScaleFlow team working thumbnail" class="w-full h-full object-cover" loading="lazy" />
+            <div class="thumb-overlay">
+              <div class="play-ring"><i class="fa-solid fa-play text-white text-xl ml-1"></i></div>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-emerald-400 uppercase tracking-widest">Growth SaaS</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-1">ScaleFlow Personalized Video CTAs</h3>
+            <p class="text-slate-400 text-sm mb-4">Personalized in-video call-to-actions doubled trial signups in a single quarter.</p>
+            <div class="flex items-center justify-between">
+              <span class="metric-badge">+118% Trial Signups</span>
+              <button class="open-modal text-indigo-400 text-sm font-semibold hover:text-indigo-300 transition-colors flex items-center gap-1"
+                data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+                data-title="ScaleFlow — Personalized Video CTAs">
+                Watch Case Study <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ FEATURES ══════════ -->
+  <section id="features" class="relative z-10 px-6 lg:px-12 py-24">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="metric-badge mb-4 inline-block">Product Capabilities</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">The SaaS Video Stack <span class="grad-text">That Scales</span></h2>
+        <p class="text-slate-400 max-w-xl mx-auto">Every tool you need to capture, convert, and retain customers — in one intelligent platform.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="feature-card glass p-8 reveal">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 flex items-center justify-center mb-6">
+            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-indigo-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">AI Video Hub</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">Auto-transcribe every video with 98% accuracy. Generate chapter markers, clickable hotspots, and AI-powered summaries automatically.</p>
+          <div class="flex flex-col gap-2 text-sm mb-6">
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Auto-transcription & captions</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Smart chapter generation</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Interactive hotspots</div>
+          </div>
+          <a href="#" class="grad-text font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card glass p-8 reveal" style="transition-delay:.1s">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 flex items-center justify-center mb-6">
+            <i class="fa-solid fa-chart-mixed text-2xl text-cyan-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">Conversion Analytics</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">See exactly where viewers drop off, which thumbnails drive clicks, and A/B test every element with statistical confidence.</p>
+          <div class="flex flex-col gap-2 text-sm mb-6">
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Attention heatmaps</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Drop-off analysis</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Thumbnail A/B testing</div>
+          </div>
+          <a href="#" class="text-cyan-400 font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card glass p-8 reveal" style="transition-delay:.2s">
+          <div class="w-14 h-14 rounded-2xl bg-purple-500/15 flex items-center justify-center mb-6">
+            <i class="fa-solid fa-bolt text-2xl text-purple-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">Engage &amp; Capture</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">Embed lead forms, clickable CTAs, and calendar booking flows directly inside your videos — zero friction pipeline capture.</p>
+          <div class="flex flex-col gap-2 text-sm mb-6">
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>In-video lead forms</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Custom CTA overlays</div>
+            <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400 text-xs"></i>Calendar booking integration</div>
+          </div>
+          <a href="#" class="text-purple-400 font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ TESTIMONIALS ══════ -->
+  <section class="relative z-10 px-6 lg:px-12 py-24">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="metric-badge mb-4 inline-block">What Clients Say</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">Real Teams, <span class="grad-text">Real Results</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="test-card glass p-8 reveal">
+          <div class="flex gap-1 text-yellow-400 text-sm mb-4">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed mb-6 italic">"VidScale transformed our demo process entirely. We replaced 40-minute live demos with 8-minute interactive videos and our SQL rate jumped <strong class="text-emerald-400">86% in 60 days</strong>. The analytics tell us exactly which parts convert — game changer."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face" alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover border-2 border-indigo-500/40" loading="lazy" />
+            <div>
+              <p class="text-white font-semibold">Marcus Chen</p>
+              <p class="text-slate-400 text-sm">VP of Sales, Acme Corp</p>
+            </div>
+            <div class="ml-auto glass px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-300 tracking-wide">ACME</div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="test-card glass p-8 reveal" style="transition-delay:.1s">
+          <div class="flex gap-1 text-yellow-400 text-sm mb-4">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed mb-6 italic">"We cut support ticket volume by <strong class="text-cyan-400">37%</strong> using VidScale's in-product help hubs. Instead of writing 2,000-word articles, our team records 90-second videos. Customers actually watch them and the retention impact was immediate."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop&crop=face" alt="Priya Nair" class="w-12 h-12 rounded-full object-cover border-2 border-cyan-500/40" loading="lazy" />
+            <div>
+              <p class="text-white font-semibold">Priya Nair</p>
+              <p class="text-slate-400 text-sm">Head of Customer Success, FinServe</p>
+            </div>
+            <div class="ml-auto glass px-3 py-1.5 rounded-lg text-xs font-bold text-cyan-300 tracking-wide">FINSERVE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ PRICING ═══════════ -->
+  <section id="pricing" class="relative z-10 px-6 lg:px-12 py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="metric-badge mb-4 inline-block">Transparent Pricing</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">Start Free. <span class="grad-text">Scale Fast.</span></h2>
+        <p class="text-slate-400">No contracts. No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <!-- Starter -->
+        <div class="pricing-card glass p-8 reveal">
+          <p class="text-slate-400 text-sm font-medium mb-2">Starter</p>
+          <p class="text-4xl font-black text-white mb-1">$49<span class="text-lg text-slate-400 font-normal">/mo</span></p>
+          <p class="text-slate-400 text-sm mb-8">Perfect for growing teams</p>
+          <ul class="flex flex-col gap-3 text-sm mb-8">
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>100 GB video hosting</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Basic analytics dashboard</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>5 in-video CTAs/month</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Email support</li>
+            <li class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-xmark text-slate-600"></i>API access</li>
+            <li class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-xmark text-slate-600"></i>AI features</li>
+          </ul>
+          <a href="#contact" class="ghost-btn block text-center py-3 rounded-xl font-semibold text-sm">Start 14-day Trial</a>
+        </div>
+
+        <!-- Pro (Popular) -->
+        <div class="pricing-card popular glass p-8 reveal relative" style="transition-delay:.1s">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 grad-btn text-white text-xs font-bold px-4 py-1 rounded-full shadow-lg">
+            Most Popular
+          </div>
+          <p class="text-indigo-400 text-sm font-medium mb-2">Pro</p>
+          <p class="text-4xl font-black text-white mb-1">$149<span class="text-lg text-slate-400 font-normal">/mo</span></p>
+          <p class="text-slate-400 text-sm mb-8">For high-velocity sales teams</p>
+          <ul class="flex flex-col gap-3 text-sm mb-8">
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Unlimited video hosting</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Full analytics + heatmaps</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Unlimited in-video CTAs</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Priority support + SLA</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>Full REST API access</li>
+            <li class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-check text-emerald-400"></i>All AI features included</li>
+          </ul>
+          <button class="grad-btn open-modal w-full py-3 rounded-xl text-white font-semibold text-sm"
+            data-src="https://www.youtube.com/embed/7X8II6J-6mU?autoplay=1"
+            data-title="VidScale Pro — Platform Walkthrough">
+            Start 14-day Trial
+          </button>
+        </div>
+      </div>
+
+      <!-- ROI Lead Magnet -->
+      <div id="contact" class="mt-16 glass p-10 rounded-2xl text-center reveal max-w-2xl mx-auto">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 flex items-center justify-center mx-auto mb-5">
+          <i class="fa-solid fa-magnifying-glass-chart text-2xl text-indigo-400"></i>
+        </div>
+        <h3 class="text-white font-black text-2xl mb-2">Get a Free Video ROI Audit <i class="fa-solid fa-arrow-right grad-text"></i></h3>
+        <p class="text-slate-400 text-sm mb-6">We'll analyse your current video strategy and show you exactly where you're leaving money on the table — free, no strings attached.</p>
+        <form id="roiForm" class="flex flex-col sm:flex-row gap-3" onsubmit="handleROI(event)">
+          <input id="roiEmail" type="email" required placeholder="Enter your work email"
+            class="flex-1 bg-white/5 border border-white/10 text-white placeholder-slate-500 px-4 py-3 rounded-xl text-sm outline-none focus:border-indigo-500 transition-colors"
+            aria-label="Work email address" />
+          <button type="submit" class="grad-btn text-white px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap">
+            Send me the audit
+          </button>
+        </form>
+        <div id="roiSuccess" class="hidden mt-4 text-emerald-400 text-sm font-medium">
+          <i class="fa-solid fa-circle-check mr-1.5"></i>We'll be in touch within 24 hours!
+        </div>
+        <p class="text-slate-500 text-xs mt-4">No spam, ever. Unsubscribe anytime. Your data is safe with us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ FOOTER ════════════ -->
+  <footer class="relative z-10 border-t border-white/8 px-6 lg:px-12 py-12 mt-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fa-solid fa-play-circle grad-text text-2xl"></i>
+          <span class="grad-text font-bold text-xl">VidScale</span>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">The video engagement platform that turns plays into pipeline.</p>
+        <div class="flex items-center gap-4 text-slate-400 text-lg">
+          <a href="#" aria-label="Twitter/X" class="hover:text-indigo-400 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-indigo-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" aria-label="YouTube" class="hover:text-indigo-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="GitHub" class="hover:text-indigo-400 transition-colors"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <p class="text-white font-semibold mb-4 text-sm">Product</p>
+        <ul class="flex flex-col gap-2 text-sm text-slate-400">
+          <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+          <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+          <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Changelog</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <p class="text-white font-semibold mb-4 text-sm">Company</p>
+        <ul class="flex flex-col gap-2 text-sm text-slate-400">
+          <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-white font-semibold mb-4 text-sm">Contact</p>
+        <ul class="flex flex-col gap-2 text-sm text-slate-400">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-indigo-400"></i><a href="mailto:hello@vidscale.com" class="hover:text-white transition-colors">hello@vidscale.com</a></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-headset text-indigo-400"></i><a href="#" class="hover:text-white transition-colors">Support Center</a></li>
+          <li class="flex items-center gap-2"><i class="fa-brands fa-slack text-indigo-400"></i><a href="#" class="hover:text-white transition-colors">Join Slack Community</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-xs">
+      <p>© 2026 VidScale, Inc. All rights reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart text-indigo-400 mx-0.5"></i> for B2B SaaS teams worldwide.</p>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════ JAVASCRIPT ════════ -->
+  <script>
+    // ── Modal Logic ────────────────────────────────────────────────
+    const modal = document.getElementById('videoModal');
+    const iframe = document.getElementById('modalIframe');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openModal(src, title) {
+      iframe.src = src;
+      modalTitle.textContent = title || 'Platform Walkthrough';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      iframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    // Open via data attributes
+    document.querySelectorAll('.open-modal').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openModal(btn.dataset.src, btn.dataset.title);
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Sticky Nav ─────────────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Mobile Menu ────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      hamburger.innerHTML = mobileMenu.classList.contains('open')
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+
+    // ── Scroll Reveal ─────────────────────────────────────────────
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          revealObs.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // ── ROI Form ──────────────────────────────────────────────────
+    function handleROI(e) {
+      e.preventDefault();
+      document.getElementById('roiForm').classList.add('hidden');
+      document.getElementById('roiSuccess').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
